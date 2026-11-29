@@ -56,3 +56,10 @@ keep your inputs unit length.
 - `fromAxisAngle(ax, ay, az, angle)` — build a rotation from an axis and angle.
 - `toAxisAngle(q)` — returns `{ ax, ay, az, angle }`; identity gives angle 0.
 - `rotateVector(q, vx, vy, vz)` — returns `{ x, y, z }`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
